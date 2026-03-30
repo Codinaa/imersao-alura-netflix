@@ -1,0 +1,287 @@
+﻿:root {
+    /* cores e variáveis que usamos em todo o site */
+    --bg: #000000; /* cor de fundo principal */
+    --surface: #111111; /* cor do card do perfil */
+    --surface-soft: #1a1a1a; /* cor de superfície mais suave */
+    --text: #ffffff; /* cor do texto no modo escuro */
+    --text-muted: #c3c3c3; /* cor de texto secundário */
+}
+
+/* Garantir que padding e border não mudem o tamanho total do elemento */
+* {
+    box-sizing: border-box;
+}
+
+/* Limpar margens e padding padrão do navegador */
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+/* Estilo base do corpo da página */
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; 
+    color: var(--text);
+    line-height: 1.5;
+    background-color: var(--bg);
+    background-image:
+        radial-gradient(circle at top, rgba(131, 127, 127, 0.18), transparent 35%),
+        linear-gradient(180deg, #111111 0%, #000000 100%);
+}
+
+/* Estilos para o tema claro */
+body.light-theme {
+    --bg: #f8f9fa;
+    --surface: #ffffff;
+    --text: #0a0a0a; 
+    --text-muted:#333333;
+    background-color: var(--bg);
+    background-image:
+        radial-gradient(circle at top, rgba(0, 0, 0, 0.02), transparent 40%),
+        linear-gradient(180deg, #f0f0f0 0%, #ffffff 100%);
+}
+
+/* Estilo do container principal que envolve todo o conteúdo */
+main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem; 
+}
+
+/* Estilo do header, que contém o título e o botão de alternância de tema */
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem; 
+}
+
+/* Estilo do botão de alternância de tema */
+.theme-toggle {
+    width: 3.5rem;
+    height: 1.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.1);
+    position: relative;
+    cursor: pointer;
+    outline: none;
+}
+
+.theme-toggle::before {
+    content: "";
+    position: absolute;
+    top: 0.2rem;
+    left: 0.2rem;
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 50%;
+    background: #ffffff;
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+/*Efeitos para o tema claro */
+body.light-theme .theme-toggle::before {
+    transform: translateX(1.6rem);
+}
+
+body.light-theme .theme-toggle {
+    background: rgba(0, 0, 0, 0.08);
+    border-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Título principal da página */
+h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem); 
+    font-weight: 500; 
+    color: var(--text); /* Alterei o #fff pra var(--text) para alterar no tema claro */
+    margin: 0;
+    transition: color 0.3s ease; 
+}
+
+article.profile {
+    width: 100%;
+    padding-bottom: 3rem; 
+}
+
+
+/* Efeito hover e foco para o botão */
+.theme-toggle {
+    width: 3.5rem;
+    height: 1.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.1);
+    position: fixed; /* Mantém o botão parado mesmo ao rolar a página */
+    top: 20px;       /* Distância do topo */
+    right: 20px;     /* Distância da direita */
+    z-index: 1000;   /* Pra garantir que ele fique por cima de outros elementos */
+    cursor: pointer;
+    outline: none;
+}
+
+/* Efeito de hover e foco para o botão de alternância de tema */
+.manage-profiles:hover,
+.manage-profiles:focus-visible {
+    background: rgba(255, 255, 255, 0.08);
+    outline: none;
+}
+
+/* Botão de "Gerenciar Perfis" */
+.manage-profiles {
+    display: block;
+    width: max-content;
+    margin: 4rem auto 2rem;
+    padding: 0.6rem 2rem; 
+    font-size: 1.2rem;   
+    font-weight: 300;
+    border: 1px solid gray; 
+    background: transparent;
+    color: gray;
+    border-radius: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+.manage-profiles:hover {
+    border-color: #fff;
+    color: #fff;
+    background: transparent; /* Não ganha fundo clarinho */
+    transform: none; /* Não levita */
+}
+
+body.light-theme .manage-profiles {
+    color: #111111;
+    border-color: #111111;
+}
+
+/* Área que contém todos os perfis */
+section.profiles {
+    width: 95%;
+    margin: 0 auto;
+}
+
+/* Remove estilos padrões das listas */
+.profile-groups,
+.profile-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Lista de perfis em linha com quebra automática */
+.profile-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.5rem; /* espaçamento maior entre os cards */
+}
+
+/* Cada item da lista pode crescer e encolher */
+.profile-list > li {
+    flex: 0 0 13rem; /* Largura fixa para o card*/
+}
+
+/* Cada perfil ocupa 100% do espaço disponível dentro do item de lista */
+article.profile {
+    width: 100%;
+    padding-bottom: 0; 
+}
+
+/* Card do perfil com fundo escuro, borda e sombra */
+article.profile figure {
+   margin: 0;
+    position: relative;
+    overflow: visible; /* Permite que o nome apareça fora */
+    background: transparent;
+    border: none;      
+    box-shadow: none;  
+}
+
+/* Imagens dos perfis ficam responsivas e quadradas */
+article.profile img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: block;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 3px solid transparent; /* Reserva o espaço da borda */
+    transition: transform 0.25s ease, border-color 0.25s ease, filter 0.25s ease;
+    filter:brightness(0.8);
+}
+
+/* Estilo padrão do nome (repouso) */
+figcaption {
+    display: block;
+    margin-top: 15px; /* Espaço entre o quadrado da imagem e o texto */
+    text-align: center;
+    font-size: 1.1rem;
+    color: #808080;   /* Cinza Netflix */
+    transition: color 0.25s ease;
+    border: none;
+    background: transparent;
+    position: relative; 
+    z-index: 10;        /* Garante que fique acima de qualquer fundo */
+}
+
+article.profile:hover img {
+    transform: scale(1.05);      /* A imagem cresce */
+    border-color: var(--text);       /* A borda branca aparece SÓ na imagem */
+    filter: brightness(1);       /* A imagem acende */
+}
+
+/* Quando o mouse passar por cima do CARD ou do TEXTO, o texto fica branco */
+article.profile:hover figcaption,
+article.profile:focus-within figcaption {
+    color: var(--text) !important; /* Força a cor branca para sobressair */
+}
+
+
+/* Ajustes para telas médias */
+@media (max-width: 960px) {
+    main {
+        padding: 2.5rem 1rem;
+    }
+
+    .profile-list > li {
+        flex: 1 1 45%;
+        max-width: 28%;
+    }
+}
+
+/* Para tablets e celulares (ex: 2 colunas) */
+@media (max-width: 768px) {
+    .profile-list {
+        gap: 1.5rem; /* Reduz o espaço entre os perfis para caberem lado a lado */
+        padding: 0 10px;
+    }
+
+    .profile-list > li {
+        /* 48% vai permitir que 2 caibam na mesma linha com o gap */
+        flex: 0 0 48%; 
+        max-width: 48%;
+        min-width: auto;
+    }
+
+    h1 {
+        font-size: 2.2rem; /* Título menor para não quebrar em telas pequenas */
+    }
+}
+
+/* Para celulares muito pequenos (opcional: manter 2 colunas ou voltar para 1) */
+@media (max-width: 480px) {
+    .profile-list > li {
+        flex: 0 0 48%; /* Mantém 2 colunas mesmo em telas bem estreitas */
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+}
+
